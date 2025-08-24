@@ -1,0 +1,9 @@
+# Redirect all traffic to the new domain
+conf.techmids.io {
+	redir https://conf.techmids.org{uri} permanent
+}
+
+# Redirect any traffic not related to conf.techmids.io to the new domain but without preserving the path
+:80 :443 {
+	redir https://conf.techmids.org/ temporary
+}
